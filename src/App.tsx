@@ -21,7 +21,11 @@ export default function App() {
     setError(null);
     setData(null);
     try {
-      const res = await fetch("/api/generate", { method: "POST" });
+      // Use the hosted Render backend for production
+      const API_BASE = "https://dasday-server.onrender.com";
+      const url = `${API_BASE}/api/generate`;
+      console.log("[client] POST ->", url);
+      const res = await fetch(url, { method: "POST" });
       const text = await res.text();
       let json: any;
       try {
